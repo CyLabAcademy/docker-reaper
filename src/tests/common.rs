@@ -63,7 +63,14 @@ pub(super) async fn run_container(
     let mut network_id = None;
 
     // Ensure test image is present on host
-    if client.inspect_image(&TEST_IMAGE).await.is_err() {
+    if client
+        .inspect_image(
+            &TEST_IMAGE,
+            None::<bollard::query_parameters::InspectImageOptions>,
+        )
+        .await
+        .is_err()
+    {
         let mut pull_results_stream = client.create_image(
             Some(CreateImageOptions {
                 from_image: Some(TEST_IMAGE.to_string()),
